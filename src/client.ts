@@ -82,7 +82,7 @@ export class BoxClient {
 
   createSharedLink(input: CreateSharedLinkInput): Promise<JsonObject> {
     const resource = input.itemType === "file" ? "files" : "folders";
-    return this.requestJson(`/${resource}/${encodeURIComponent(input.itemId)}`, {
+    return this.requestJson(`/${resource}/${encodeURIComponent(input.itemId)}?fields=shared_link`, {
       method: "PUT",
       body: JSON.stringify({
         shared_link: {
